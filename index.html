@@ -97,28 +97,16 @@ section{padding:43px 5%}
 <h2 class="title">Anggota <span>Kelas</span></h2>
 <p style="text-align:center;margin-bottom:25px">Keluarga besar kelas X-2</p>
 <div class="members" id="members"></div>
-<div style="text-align:center;margin-top:20px">
-<button class="btn" onclick="addMember()">+ Tambah Anggota</button>
-</div>
+
 </section>
 
 <section id="galeri">
 <h2 class="title">Galeri <span>Kelas</span></h2>
 <div class="gallery" id="gallery"></div>
-<div style="text-align:center;margin-top:25px">
-<label class="btn" for="photoInput">+ Tambah Foto</label>
-<input type="file" id="photoInput" accept="image/*" multiple hidden onchange="addGalleryPhotos(event)">
-</div>
+
 </section>
 
-<section class="tools">
-<h2 class="title">Kelola <span>Website</span></h2>
-<p>Atur dan simpan data website kelas X-2.</p>
-<button class="btn" onclick="editAbout()">Edit Profil</button>
-<button class="btn" onclick="backup()">Unduh Cadangan</button>
-<button class="btn" onclick="document.getElementById('restoreInput').click()">Pulihkan Cadangan</button>
-<input type="file" id="restoreInput" accept=".json" hidden onchange="restoreData(event)">
-</section>
+
 
 <footer>
 <h2>CLASS X-2</h2>
@@ -162,11 +150,7 @@ return false;
 }
 }
 
-function photoInput(id){
-return `<label class="photo-action">📷 Tambah/Ganti Foto
-<input type="file" accept="image/*" onchange="uploadPhoto(event,'${id}')">
-</label>`;
-}
+function photoInput(id){ return ""; }
 
 function renderOfficers(){
 const box=document.getElementById("officers");
@@ -186,14 +170,6 @@ let p=document.createElement("p");
 p.textContent=o.name;
 div.append(img,icon,h,p);
 div.insertAdjacentHTML("beforeend",photoInput("officer-"+i));
-let edit=document.createElement("button");
-edit.className="photo-action";
-edit.textContent="✏️ Ubah Nama";
-edit.onclick=()=>{
-let n=prompt("Nama pengurus:",o.name);
-if(n&&n.trim()){o.name=n.trim();save();renderOfficers();}
-};
-div.appendChild(edit);
 box.appendChild(div);
 });
 renderTeacher();
@@ -207,7 +183,7 @@ src="${teacher.photo||'https://placehold.co/200x200/f5e8c5/967126?text=Foto'}">
 <h3>Wali Kelas</h3>
 <p id="teacherName"></p>
 ${photoInput("teacher")}
-<button class="photo-action" onclick="editTeacher()">✏️ Ubah Nama</button>
+
 `;
 document.getElementById("teacherName").textContent=teacher.name;
 }
@@ -224,22 +200,6 @@ let p=document.createElement("p");
 p.textContent=(i+1)+". "+m.name;
 div.append(img,p);
 div.insertAdjacentHTML("beforeend",photoInput("member-"+i));
-let edit=document.createElement("button");
-edit.className="photo-action";
-edit.textContent="✏️ Nama";
-edit.onclick=()=>{
-let n=prompt("Ubah nama anggota:",m.name);
-if(n&&n.trim()){m.name=n.trim();save();renderMembers();}
-};
-let del=document.createElement("button");
-del.className="photo-action";
-del.textContent="Hapus";
-del.onclick=()=>{
-if(confirm("Hapus anggota ini?")){
-members.splice(i,1);save();renderMembers();
-}
-};
-div.append(edit,del);
 box.appendChild(div);
 });
 document.getElementById("total").textContent=members.length;
@@ -301,15 +261,7 @@ gallery.forEach((photo,i)=>{
 let div=document.createElement("div");
 let img=document.createElement("img");
 img.src=photo;
-let del=document.createElement("button");
-del.className="btn";
-del.textContent="Hapus Foto";
-del.onclick=()=>{
-if(confirm("Hapus foto?")){
-gallery.splice(i,1);save();renderGallery();
-}
-};
-div.append(img,del);
+div.append(img);
 box.appendChild(div);
 });
 }
