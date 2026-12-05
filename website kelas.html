@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Kelas X-2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#fffdf8;color:#44391f}
+header{background:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0001}
+.logo{font-size:24px;font-weight:bold;color:#c49a38}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#44391f;font-size:13px;font-weight:bold}
+nav a:hover{color:#c49a38}
+.hero{min-height:440px;background:linear-gradient(135deg,#fff,#f4e5bd);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}
+.hero h3{color:#a17b2c;letter-spacing:4px}
+.hero h1{font-size:60px;margin:20px 0;color:#493819}
+.hero h1 span{color:#c49a38}
+.hero p{max-width:550px;line-height:1.8;color:#786943}
+.btn{display:inline-block;background:#c49a38;color:white;padding:11px 19px;border:0;border-radius:25px;text-decoration:none;cursor:pointer;margin:6px;font-weight:bold}
+.btn:hover{background:#967126}
+section{padding:60px 7%;scroll-margin-top:80px}
+.title{text-align:center;font-size:29px;color:#493819;margin-bottom:32px}
+.title span{color:#c49a38}
+.about{max-width:800px;margin:auto;text-align:center;line-height:1.9;background:white;padding:30px;border:1px solid #eee0bd;border-radius:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{padding:18px;background:#fff8e9;border-radius:12px}
+.stat h2{color:#c49a38;font-size:27px}
+#pengurus,#galeri{background:#faf4e7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
+.card{background:white;text-align:center;padding:22px 13px;border:1px solid #eee0bd;border-radius:16px;box-shadow:0 4px 15px #00000008}
+.card h3{color:#c49a38;margin:10px 0}
+.teacher{max-width:400px;margin:20px auto 0}
+.profile-photo{width:105px;height:105px;border-radius:50%;object-fit:cover;border:3px solid #c49a38;margin:0 auto 12px;display:block;background:#f5e8c5}
+.photo-action{display:inline-block;background:#f5e8c5;color:#76571a;padding:8px 11px;border-radius:8px;font-size:12px;cursor:pointer;margin:7px 2px}
+.photo-action input{display:none}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+.member{background:white;border:1px solid #eee0bd;padding:15px 9px;border-radius:12px;text-align:center}
+.member img{width:85px;height:85px;border-radius:50%;object-fit:cover;border:2px solid #c49a38;margin-bottom:9px}
+.member p{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.gallery img{width:100%;height:190px;object-fit:cover;border-radius:12px;border:3px solid #ead6a5}
+.tools{text-align:center;background:#fff8e9}
+.tools p{line-height:1.8}
+footer{background:#443719;color:white;text-align:center;padding:28px;line-height:1.8}
+footer span{color:#e8c46e}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center;gap:11px}
+.hero h1{font-size:43px}
+section{padding:43px 5%}
+.title{font-size:25px}
+.about{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ X-2 CLASS</div>
+<nav>
+<a href="#home">Beranda</a>
+<a href="#tentang">Tentang</a>
+<a href="#pengurus">Pengurus</a>
+<a href="#anggota">Anggota</a>
+<a href="#galeri">Galeri</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h3>WELCOME TO OUR CLASS</h3>
+<h1>CLASS <span>X-2</span></h1>
+<p>Satu kelas, satu keluarga, satu tujuan. Bersama menciptakan kenangan, meraih prestasi, dan menggapai masa depan.</p>
+<a href="#tentang" class="btn">Jelajahi Kelas →</a>
+</div>
+
+<section id="tentang">
+<h2 class="title">Tentang <span>Kami</span></h2>
+<div class="about">
+<h2 style="color:#c49a38;margin-bottom:15px">Keluarga Besar X-2</h2>
+<p id="aboutText">Selamat datang di website kelas X-2. Website ini menjadi tempat berbagi informasi, mengenal anggota kelas, melihat pengurus, dan menyimpan kenangan bersama.</p>
+<div class="stats">
+<div class="stat"><h2 id="total">36</h2><p>Anggota</p></div>
+<div class="stat"><h2>6</h2><p>Pengurus</p></div>
+<div class="stat"><h2>1</h2><p>Wali Kelas</p></div>
+</div>
+</div>
+</section>
+
+<section id="pengurus">
+<h2 class="title">Pengurus <span>Kelas</span></h2>
+<div class="cards" id="officers"></div>
+<div class="card teacher" id="teacher"></div>
+</section>
+
+<section id="anggota">
+<h2 class="title">Anggota <span>Kelas</span></h2>
+<p style="text-align:center;margin-bottom:25px">Keluarga besar kelas X-2</p>
+<div class="members" id="members"></div>
+<div style="text-align:center;margin-top:20px">
+<button class="btn" onclick="addMember()">+ Tambah Anggota</button>
+</div>
+</section>
+
+<section id="galeri">
+<h2 class="title">Galeri <span>Kelas</span></h2>
+<div class="gallery" id="gallery"></div>
+<div style="text-align:center;margin-top:25px">
+<label class="btn" for="photoInput">+ Tambah Foto</label>
+<input type="file" id="photoInput" accept="image/*" multiple hidden onchange="addGalleryPhotos(event)">
+</div>
+</section>
+
+<section class="tools">
+<h2 class="title">Kelola <span>Website</span></h2>
+<p>Atur dan simpan data website kelas X-2.</p>
+<button class="btn" onclick="editAbout()">Edit Profil</button>
+<button class="btn" onclick="backup()">Unduh Cadangan</button>
+<button class="btn" onclick="document.getElementById('restoreInput').click()">Pulihkan Cadangan</button>
+<input type="file" id="restoreInput" accept=".json" hidden onchange="restoreData(event)">
+</section>
+
+<footer>
+<h2>CLASS X-2</h2>
+<p>One Class, One Family, One Memory.</p>
+<p>© 2026 <span>Website Kelas X-2</span></p>
+</footer>
+
+<script>
+const defaultOfficers=[
+{role:"Ketua Kelas",name:"Budi Nur Cahyo",icon:"👑"},
+{role:"Wakil Ketua",name:"Liviana",icon:"⭐"},
+{role:"Sekretaris 1",name:"Putri Ayu Syafarah",icon:"📝"},
+{role:"Sekretaris 2",name:"Ardelia Putri Novita Sari",icon:"📝"},
+{role:"Bendahara 1",name:"Vanesa Aurel",icon:"💰"},
+{role:"Bendahara 2",name:"Naura Nur Faiza",icon:"💰"}
+];
+
+const defaultMembers=Array.from({length:36},(_,i)=>({
+name:"Nama Siswa "+(i+1),photo:""
+}));
+
+let officers=JSON.parse(localStorage.getItem("x2_officers"))||defaultOfficers;
+let members=JSON.parse(localStorage.getItem("x2_members"))||defaultMembers;
+let teacher=JSON.parse(localStorage.getItem("x2_teacher"))||{
+name:"Khoiro Umroh",photo:""
+};
+let gallery=JSON.parse(localStorage.getItem("x2_gallery"))||[];
+let about=localStorage.getItem("x2_about")||"Selamat datang di website kelas X-2. Website ini menjadi tempat berbagi informasi, mengenal anggota kelas, melihat pengurus, dan menyimpan kenangan bersama.";
+
+function save(){
+try{
+localStorage.setItem("x2_officers",JSON.stringify(officers));
+localStorage.setItem("x2_members",JSON.stringify(members));
+localStorage.setItem("x2_teacher",JSON.stringify(teacher));
+localStorage.setItem("x2_gallery",JSON.stringify(gallery));
+localStorage.setItem("x2_about",about);
+return true;
+}catch(e){
+alert("Penyimpanan penuh. Kurangi ukuran atau jumlah foto.");
+return false;
+}
+}
+
+function photoInput(id){
+return `<label class="photo-action">📷 Tambah/Ganti Foto
+<input type="file" accept="image/*" onchange="uploadPhoto(event,'${id}')">
+</label>`;
+}
+
+function renderOfficers(){
+const box=document.getElementById("officers");
+box.innerHTML="";
+officers.forEach((o,i)=>{
+let div=document.createElement("div");
+div.className="card";
+let img=document.createElement("img");
+img.className="profile-photo";
+img.src=o.photo||"https://placehold.co/200x200/f5e8c5/967126?text=Foto";
+let icon=document.createElement("div");
+icon.textContent=o.icon;
+icon.style.fontSize="25px";
+let h=document.createElement("h3");
+h.textContent=o.role;
+let p=document.createElement("p");
+p.textContent=o.name;
+div.append(img,icon,h,p);
+div.insertAdjacentHTML("beforeend",photoInput("officer-"+i));
+let edit=document.createElement("button");
+edit.className="photo-action";
+edit.textContent="✏️ Ubah Nama";
+edit.onclick=()=>{
+let n=prompt("Nama pengurus:",o.name);
+if(n&&n.trim()){o.name=n.trim();save();renderOfficers();}
+};
+div.appendChild(edit);
+box.appendChild(div);
+});
+renderTeacher();
+}
+
+function renderTeacher(){
+const box=document.getElementById("teacher");
+box.innerHTML=`
+<img class="profile-photo" id="teacherImage"
+src="${teacher.photo||'https://placehold.co/200x200/f5e8c5/967126?text=Foto'}">
+<h3>Wali Kelas</h3>
+<p id="teacherName"></p>
+${photoInput("teacher")}
+<button class="photo-action" onclick="editTeacher()">✏️ Ubah Nama</button>
+`;
+document.getElementById("teacherName").textContent=teacher.name;
+}
+
+function renderMembers(){
+const box=document.getElementById("members");
+box.innerHTML="";
+members.forEach((m,i)=>{
+let div=document.createElement("div");
+div.className="member";
+let img=document.createElement("img");
+img.src=m.photo||"https://placehold.co/200x200/f5e8c5/967126?text=Foto";
+let p=document.createElement("p");
+p.textContent=(i+1)+". "+m.name;
+div.append(img,p);
+div.insertAdjacentHTML("beforeend",photoInput("member-"+i));
+let edit=document.createElement("button");
+edit.className="photo-action";
+edit.textContent="✏️ Nama";
+edit.onclick=()=>{
+let n=prompt("Ubah nama anggota:",m.name);
+if(n&&n.trim()){m.name=n.trim();save();renderMembers();}
+};
+let del=document.createElement("button");
+del.className="photo-action";
+del.textContent="Hapus";
+del.onclick=()=>{
+if(confirm("Hapus anggota ini?")){
+members.splice(i,1);save();renderMembers();
+}
+};
+div.append(edit,del);
+box.appendChild(div);
+});
+document.getElementById("total").textContent=members.length;
+}
+
+function uploadPhoto(event,id){
+const file=event.target.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){
+alert("Pilih file gambar.");return;
+}
+if(file.size>1500000){
+alert("Ukuran foto maksimal 1,5 MB.");return;
+}
+const reader=new FileReader();
+reader.onload=e=>{
+const data=e.target.result;
+if(id==="teacher"){
+teacher.photo=data;
+}else if(id.startsWith("officer-")){
+officers[Number(id.split("-")[1])].photo=data;
+}else if(id.startsWith("member-")){
+members[Number(id.split("-")[1])].photo=data;
+}
+if(save()){
+renderOfficers();
+renderMembers();
+}
+};
+reader.readAsDataURL(file);
+}
+
+function addMember(){
+let n=prompt("Masukkan nama anggota baru:");
+if(n&&n.trim()){
+members.push({name:n.trim(),photo:""});
+save();renderMembers();
+}
+}
+
+function editTeacher(){
+let n=prompt("Nama wali kelas:",teacher.name);
+if(n&&n.trim()){teacher.name=n.trim();save();renderTeacher();}
+}
+
+function editAbout(){
+let n=prompt("Edit deskripsi kelas:",about);
+if(n!==null){about=n;save();renderAbout();}
+}
+
+function renderAbout(){
+document.getElementById("aboutText").textContent=about;
+}
+
+function renderGallery(){
+const box=document.getElementById("gallery");
+box.innerHTML="";
+gallery.forEach((photo,i)=>{
+let div=document.createElement("div");
+let img=document.createElement("img");
+img.src=photo;
+let del=document.createElement("button");
+del.className="btn";
+del.textContent="Hapus Foto";
+del.onclick=()=>{
+if(confirm("Hapus foto?")){
+gallery.splice(i,1);save();renderGallery();
+}
+};
+div.append(img,del);
+box.appendChild(div);
+});
+}
+
+async function addGalleryPhotos(event){
+for(const file of event.target.files){
+if(!file.type.startsWith("image/"))continue;
+if(file.size>1500000){
+alert("Ukuran foto maksimal 1,5 MB.");
+continue;
+}
+const data=await new Promise(resolve=>{
+const r=new FileReader();
+r.onload=()=>resolve(r.result);
+r.readAsDataURL(file);
+});
+gallery.push(data);
+}
+save();
+renderGallery();
+event.target.value="";
+}
+
+function backup(){
+const data={officers,members,teacher,gallery,about};
+const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="Cadangan-Website-X2.json";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function restoreData(event){
+const file=event.target.files[0];
+if(!file)return;
+const r=new FileReader();
+r.onload=()=>{
+try{
+const d=JSON.parse(r.result);
+if(!Array.isArray(d.members)||!Array.isArray(d.officers))throw Error();
+officers=d.officers;
+members=d.members;
+teacher=d.teacher;
+gallery=d.gallery||[];
+about=d.about||about;
+if(save()){
+renderAll();
+alert("Data berhasil dipulihkan!");
+}
+}catch(e){alert("File cadangan tidak valid.");}
+};
+r.readAsText(file);
+event.target.value="";
+}
+
+function renderAll(){
+renderOfficers();
+renderMembers();
+renderGallery();
+renderAbout();
+}
+
+renderAll();
+</script>
+</body>
+</html>
